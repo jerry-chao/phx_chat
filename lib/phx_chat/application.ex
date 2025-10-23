@@ -12,6 +12,8 @@ defmodule PhxChat.Application do
       PhxChat.Repo,
       {DNSCluster, query: Application.get_env(:phx_chat, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: PhxChat.PubSub},
+      # Start the car state GenServer
+      PhxChat.Car.State,
       # Start a worker by calling: PhxChat.Worker.start_link(arg)
       # {PhxChat.Worker, arg},
       # Start to serve requests, typically the last entry
